@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fluffy mood | 모루인형 · 모루꽃 · 터프팅 키링</title>
+  <meta name="description" content="손으로 감아 만든 모루인형, 모루꽃, 터프팅 키링과 소품을 파는 fluffy mood">
+  <link rel="icon" href="img/favicon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="logo" href="#/"><img src="img/logo.png" alt="fluffy mood 홈" width="600" height="150"></a>
+      <div class="header-links">
+        <a href="#/login" data-guest>로그인</a>
+        <a href="#/join" data-guest>회원가입</a>
+        <a href="#/mypage" data-member hidden>마이페이지</a>
+        <button type="button" id="logoutBtn" data-member hidden>로그아웃</button>
+        <a class="cart-link" href="#/cart">장바구니<span id="cartCount" class="count">0</span></a>
+      </div>
+    </div>
+    <nav class="site-nav" aria-label="상품 분류">
+      <!-- script.js 의 CATEGORIES 로 채워집니다 -->
+      <ul class="wrap" id="navList"></ul>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 홈 -->
+    <section class="view" id="view-home" hidden>
+      <h1 class="sr-only">fluffy mood</h1>
+
+      <div class="slider" id="slider" role="group" aria-roledescription="슬라이드" aria-label="추천 상품 사진">
+        <div class="slide is-on">
+          <img src="img/slide-1.jpg" alt="나란히 앉은 갈색 곰 모루인형과 귤 모자를 쓴 토끼 모루인형" width="1600" height="900">
+          <div class="slide-text">
+            <h2>한 가닥씩 감아<br>친구를 만들었어요</h2>
+            <p>철사에 솜털을 입힌 모루로 만든 인형이에요.</p>
+            <a class="btn" href="#/shop/모루인형">모루인형 보기</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="img/slide-2.jpg" alt="아이보리 꽃병에 꽂힌 모루 튤립과 데이지" width="1600" height="900">
+          <div class="slide-text">
+            <h2>물 안 줘도<br>계속 피어 있는 꽃</h2>
+            <p>시들지 않는 모루 튤립과 데이지예요.</p>
+            <a class="btn" href="#/shop/모루꽃">모루꽃 보기</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="img/slide-3.jpg" alt="나무 봉에 걸린 오렌지 키링과 달걀프라이 키링" width="1600" height="900">
+          <div class="slide-text">
+            <h2>가방에 매다는<br>제일 폭신한 간식</h2>
+            <p>실을 촘촘히 심어 만든 터프팅 키링이에요.</p>
+            <a class="btn" href="#/shop/터프팅 키링">터프팅 키링 보기</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img src="img/slide-4.jpg" alt="데이지, 폼폼, 튤립 머리핀과 꽃 모양 손거울" width="1600" height="900">
+          <div class="slide-text">
+            <h2>파우치 속에도<br>꽃 한 송이</h2>
+            <p>머리핀과 손거울에도 모루를 감았어요.</p>
+            <a class="btn" href="#/shop/소품">소품 보기</a>
+          </div>
+        </div>
+        <div class="slider-ctrl">
+          <div id="slideDots"></div>
+          <button type="button" id="slidePause">멈춤</button>
+        </div>
+      </div>
+
+      <div class="wrap block">
+        <div class="block-head">
+          <h2>지금 만날 수 있는 친구들</h2>
+          <a href="#/shop">전체 상품 보기</a>
+        </div>
+        <ul class="product-grid" id="homeProducts"></ul>
+      </div>
+
+      <div class="grade-band">
+        <div class="wrap block">
+          <h2>살수록 폭신해지는 포인트</h2>
+          <p class="lead">가입하면 <strong id="joinPointText"></strong>를 드려요. 등급이 오르면 결제한 금액에서 더 많이 쌓여요.</p>
+          <ul class="grade-list" id="gradeList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 상품 목록 -->
+    <section class="view wrap block" id="view-shop" hidden>
+      <h1 id="shopTitle">전체 상품</h1>
+      <form class="search" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">상품 검색</label>
+        <input type="search" id="searchInput" placeholder="상품 이름으로 찾기 (예: 토끼)" maxlength="30">
+        <button class="btn" type="submit">검색</button>
+      </form>
+      <div class="filters" id="filters" role="group" aria-label="분류 필터"></div>
+      <p class="result-count" id="resultCount" role="status"></p>
+      <ul class="product-grid" id="shopProducts"></ul>
+      <div class="empty" id="shopEmpty" hidden>
+        <p>찾는 상품이 없어요. 다른 낱말로 찾거나 전체 상품을 둘러보세요.</p>
+        <a class="btn" href="#/shop">전체 상품 보기</a>
+      </div>
+    </section>
+
+    <!-- 상품 상세 -->
+    <section class="view wrap block" id="view-product" hidden>
+      <div class="detail" id="productDetail"></div>
+    </section>
+
+    <!-- 장바구니 -->
+    <section class="view wrap block" id="view-cart" hidden>
+      <h1>장바구니</h1>
+      <div class="empty" id="cartEmpty" hidden>
+        <p>장바구니가 비어 있어요. 마음에 드는 친구를 담아 보세요.</p>
+        <a class="btn" href="#/shop">상품 보러 가기</a>
+      </div>
+      <div class="two-col" id="cartBody" hidden>
+        <ul class="cart-list" id="cartList"></ul>
+        <div class="summary">
+          <dl>
+            <div><dt>상품 수량</dt><dd id="cartQty"></dd></div>
+            <div class="total"><dt>합계</dt><dd id="cartTotal"></dd></div>
+          </dl>
+          <a class="btn btn-wide" href="#/checkout">주문하기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 체험 결제 -->
+    <section class="view wrap block" id="view-checkout" hidden>
+      <h1>체험 결제</h1>
+      <p class="notice">실제로 돈이 나가거나 상품이 배송되지 않아요. 주문 내역만 이 브라우저에 남아요.</p>
+      <form class="two-col" id="checkoutForm" novalidate>
+        <div>
+          <h2>받는 분</h2>
+          <div class="field">
+            <label for="shipName">이름</label>
+            <input id="shipName" name="shipName" maxlength="20" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="shipAddress">주소</label>
+            <input id="shipAddress" name="shipAddress" maxlength="80" autocomplete="off" placeholder="연습용 주소를 적어도 돼요">
+          </div>
+          <h2>주문 상품</h2>
+          <ul class="order-items" id="checkoutItems"></ul>
+        </div>
+        <div class="summary">
+          <div class="field">
+            <label for="usePoint">포인트 사용 <span id="myPoint"></span></label>
+            <div class="inline">
+              <input id="usePoint" name="usePoint" inputmode="numeric" value="0" maxlength="9">
+              <button type="button" class="btn btn-line" id="useAllPoint">모두 사용</button>
+            </div>
+          </div>
+          <dl>
+            <div><dt>상품 금액</dt><dd id="coSubtotal"></dd></div>
+            <div><dt>포인트 사용</dt><dd id="coPoint"></dd></div>
+            <div class="total"><dt>결제할 금액</dt><dd id="coTotal"></dd></div>
+            <div><dt id="coEarnLabel"></dt><dd id="coEarn"></dd></div>
+          </dl>
+          <p class="form-error" id="checkoutError" role="alert"></p>
+          <button class="btn btn-wide" type="submit">체험 결제하기</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 주문 완료 -->
+    <section class="view wrap block narrow" id="view-done" hidden>
+      <h1>체험 결제를 마쳤어요</h1>
+      <div id="doneBody"></div>
+      <div class="actions">
+        <a class="btn" href="#/mypage">주문 내역 보기</a>
+        <a class="btn btn-line" href="#/shop">더 둘러보기</a>
+      </div>
+    </section>
+
+    <!-- 로그인 -->
+    <section class="view wrap block narrow" id="view-login" hidden>
+      <h1>로그인</h1>
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="loginEmail">이메일</label>
+          <input type="email" id="loginEmail" autocomplete="username" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="loginPw">비밀번호</label>
+          <input type="password" id="loginPw" autocomplete="current-password" maxlength="40">
+        </div>
+        <p class="form-error" id="loginError" role="alert"></p>
+        <button class="btn btn-wide" type="submit">로그인</button>
+      </form>
+      <p class="after-form">아직 회원이 아니라면 <a href="#/join">회원가입</a></p>
+    </section>
+
+    <!-- 회원가입 -->
+    <section class="view wrap block narrow" id="view-join" hidden>
+      <h1>회원가입</h1>
+      <p class="notice">체험용 쇼핑몰이에요. 평소 쓰는 비밀번호 대신 연습용 비밀번호를 넣어 주세요.</p>
+      <form id="joinForm" novalidate>
+        <div class="field">
+          <label for="joinName">이름</label>
+          <input id="joinName" autocomplete="name" maxlength="20">
+        </div>
+        <div class="field">
+          <label for="joinEmail">이메일</label>
+          <input type="email" id="joinEmail" autocomplete="username" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="joinPw">비밀번호 (8자 이상)</label>
+          <input type="password" id="joinPw" autocomplete="new-password" maxlength="40">
+        </div>
+        <div class="field">
+          <label for="joinPw2">비밀번호 확인</label>
+          <input type="password" id="joinPw2" autocomplete="new-password" maxlength="40">
+        </div>
+        <p class="form-error" id="joinError" role="alert"></p>
+        <button class="btn btn-wide" type="submit" id="joinSubmit">가입하기</button>
+      </form>
+      <p class="after-form">이미 회원이라면 <a href="#/login">로그인</a></p>
+    </section>
+
+    <!-- 마이페이지 -->
+    <section class="view wrap block" id="view-mypage" hidden>
+      <h1 id="myTitle">마이페이지</h1>
+      <div class="my-top">
+        <div class="my-grade">
+          <p class="my-grade-name" id="myGrade"></p>
+          <div class="moru-bar" id="myBar" role="progressbar" aria-label="다음 등급까지" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+          <p id="myNext"></p>
+        </div>
+        <div class="my-point">
+          <p>사용할 수 있는 포인트</p>
+          <strong id="myPointTotal"></strong>
+        </div>
+      </div>
+      <div class="my-cols">
+        <div>
+          <h2>주문 내역</h2>
+          <div id="myOrders"></div>
+        </div>
+        <div>
+          <h2>포인트 내역</h2>
+          <ul class="point-list" id="myPoints"></ul>
+          <h2>회원 정보</h2>
+          <p id="myInfo"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 없는 주소 -->
+    <section class="view wrap block narrow" id="view-none" hidden>
+      <h1>페이지를 찾을 수 없어요</h1>
+      <p class="lead">주소가 바뀌었거나 없는 상품이에요.</p>
+      <a class="btn" href="#/shop">전체 상품 보기</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>fluffy mood</strong></p>
+      <p>모루인형, 모루꽃, 터프팅 키링, 소품을 손으로 만들어요.</p>
+      <p>교육용으로 만든 체험 쇼핑몰입니다. 실제 결제와 배송은 이루어지지 않습니다.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>이 쇼핑몰은 자바스크립트를 켜야 볼 수 있어요.</noscript>
+  <script src="script.js"></script>
+</body>
+</html>
